@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jhon Espinoza Bravo — Desarrollador Full Stack & DevOps</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<meta name="description" content="Perfil profesional de Jhon Espinoza Bravo, Egresado de Ingeniería de Sistemas — Desarrollador Full Stack & DevOps. Sistemas web, apps Android e infraestructura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #07090b;
+    --bg-panel: #0b0f13;
+    --bg-panel-2: #0d1216;
+    --grid-line: rgba(95,145,195,0.08);
+    --line: #5f91c3;
+    --line-dim: #1f3245;
+    --ink: #e9eef3;
+    --ink-dim: #7c8894;
+    --accent: #e3a23a;
+    --accent-dim: #8a6a35;
+    --term-bg: #050706;
+    --term-green: #4ade80;
+    --term-green-dim: #2c5f3f;
+    --radius: 3px;
+    --maxw: 920px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  h1,h2,h3, .display{
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  a{ color: var(--line); }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+  }
+
+  /* ---------- bus line running down the page ---------- */
+  .bus{
+    position:absolute;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-dim);
+    display: none;
+  }
+  @media (min-width: 860px){
+    .bus{ display:block; }
+    .wrap{ padding-left: 46px; }
+  }
+  .node-dot{
+    position:absolute;
+    left: -5px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    transform: translateX(-46px);
+    display: none;
+  }
+  @media (min-width: 860px){
+    .node-dot{ display: block; }
+  }
+
+  /* ---------- header / title block ---------- */
+  header{
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--line-dim);
+    position: relative;
+  }
+
+  .hero-grid{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .hero-photo{
+    flex: 0 0 auto;
+    margin-top: 36px;
+    opacity: 0;
+  }
+  .hero-photo img{
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid var(--line-dim);
+    border-radius: var(--radius);
+    display: block;
+  }
+
+  @media (max-width: 640px){
+    .hero-grid{ flex-direction: column-reverse; }
+    .hero-photo{ margin-top: 0; }
+    .hero-photo img{ width: 130px; height: 130px; }
+  }
+
+  .kicker{
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+  }
+
+  .boot-line{
+    font-size: 0.8rem;
+    color: var(--line);
+    opacity: 0;
+    min-height: 1.3em;
+  }
+
+  .boot-line.done{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .boot-line .status-dot{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(227, 162, 58, 0.5); }
+    50%{ box-shadow: 0 0 0 5px rgba(227, 162, 58, 0); }
+  }
+
+  h1.name{
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 700;
+    margin-top: 18px;
+    opacity: 0;
+  }
+
+  .title-line{
+    margin-top: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0;
+  }
+
+  .role{
+    margin-top: 10px;
+    font-size: 1rem;
+    color: var(--ink-dim);
+    max-width: 46ch;
+    opacity: 0;
+  }
+
+  .role strong{ color: var(--ink); font-weight: 500; }
+
+  .hero-actions{
+    margin-top: 30px;
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+  }
+
+  .btn{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    padding: 11px 18px;
+    border: 1px solid var(--line-dim);
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn:hover, .btn:focus-visible{
+    border-color: var(--accent);
+    background: rgba(227,162,58,0.08);
+  }
+  .btn.primary{
+    border-color: var(--accent-dim);
+    color: var(--accent);
+  }
+  .btn.primary:hover, .btn.primary:focus-visible{
+    background: rgba(227,162,58,0.12);
+  }
+  .btn .bracket{ color: var(--ink-dim); }
+
+  /* fade-in-once utility (used only for the single hero sequence) */
+  .reveal{ animation: reveal 0.6s ease forwards; }
+  @keyframes reveal{ to{ opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce){
+    .boot-line, h1.name, .title-line, .role, .hero-actions, .hero-photo, #spec{ opacity: 1 !important; animation: none !important; transform: none !important; }
+    #spec .sheet-tag, #spec .section-title, #spec p,
+    #modulos, #registro, #casos, #proyectos, #certificados, #terminales,
+    #modulos .module, #registro .log-entry, #casos .case, #proyectos .project, #certificados .certs a, #terminales .term-window{ opacity: 1 !important; transform: none !important; transition: none !important; }
+    .boot-line .status-dot{ animation: none !important; }
+  }
+
+  /* ---------- sections ---------- */
+  section{
+    padding: 56px 0;
+    border-bottom: 1px solid var(--line-dim);
+    position: relative;
+  }
+
+  #spec{
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  #spec.reveal{
+    opacity: 1;
+    transform: none;
+  }
+
+  #spec .sheet-tag,
+  #spec .section-title,
+  #spec p{
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  #spec.reveal .sheet-tag{
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.05s;
+  }
+
+  #spec.reveal .section-title{
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.18s;
+  }
+
+  #spec.reveal p:nth-of-type(1){
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.32s;
+  }
+
+  #spec.reveal p:nth-of-type(2){
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.46s;
+  }
+
+  #modulos,
+  #registro,
+  #casos,
+  #proyectos,
+  #certificados,
+  #terminales{
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  #modulos.reveal,
+  #registro.reveal,
+  #casos.reveal,
+  #proyectos.reveal,
+  #certificados.reveal,
+  #terminales.reveal{
+    opacity: 1;
+    transform: none;
+  }
+
+  #modulos .module,
+  #registro .log-entry,
+  #casos .case,
+  #proyectos .project,
+  #certificados .certs a,
+  #terminales .term-window{
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
+  }
+
+  #modulos.reveal .module,
+  #registro.reveal .log-entry,
+  #casos.reveal .case,
+  #proyectos.reveal .project,
+  #certificados.reveal .certs a,
+  #terminales.reveal .term-window{
+    opacity: 1;
+    transform: none;
+  }
+
+  .sheet-tag{
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  h2.section-title{
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  p{ margin: 0 0 14px; max-width: 68ch; color: var(--ink-dim); }
+  p:last-child{ margin-bottom: 0; }
+  p strong{ color: var(--ink); font-weight: 500; }
+
+  /* ---------- modules / skills ---------- */
+  .modules{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: var(--line-dim);
+    border: 1px solid var(--line-dim);
+  }
+  .module{
+    background: var(--bg-panel);
+    padding: 18px 18px 16px;
+  }
+  .module h3{
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .module ul{
+    list-style: none;
+    margin:0; padding:0;
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+  }
+  .module li{
+    padding: 4px 0;
+    border-top: 1px dashed var(--line-dim);
+  }
+  .module li:first-child{ border-top: none; }
+
+  /* ---------- changelog / experience ---------- */
+  .log-entry{
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px dashed var(--line-dim);
+  }
+  .log-entry:first-child{ border-top: none; }
+  .log-ver{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+  .log-date{
+    display:block;
+    color: var(--ink-dim);
+    font-size: 0.7rem;
+    margin-top: 4px;
+  }
+  .log-title{
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .log-org{ color: var(--line); }
+
+  @media (max-width: 560px){
+    .log-entry{ grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* ---------- deployment cases / projects ---------- */
+  .cases{
+    display: grid;
+    gap: 16px;
+  }
+  .case{
+    border: 1px dashed var(--line-dim);
+    padding: 20px;
+    position: relative;
+  }
+  .case::before, .case::after{
+    content: "";
+    position: absolute;
+    width: 8px; height: 8px;
+    border: 1px solid var(--line);
+  }
+  .case::before{ top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .case::after{ bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .case h3{
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .case .metric{
+    display:inline-block;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    padding: 4px 8px;
+  }
+
+  /* ---------- certificaciones ---------- */
+  .certs{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .certs a{
+    display: block;
+    border: 1px dashed var(--line-dim);
+    padding: 6px;
+    transition: border-color 0.2s ease;
+  }
+  .certs a:hover, .certs a:focus-visible{
+    border-color: var(--accent);
+  }
+  .certs img{
+    width: 100%;
+    display: block;
+    filter: saturate(0.85);
+  }
+
+  /* ---------- proyectos ---------- */
+  .projects{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .project{
+    display: block;
+    border: 1px dashed var(--line-dim);
+    padding: 10px;
+    transition: border-color 0.2s ease;
+  }
+  a.project:hover, a.project:focus-visible{
+    border-color: var(--accent);
+  }
+  .project img{
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+    filter: saturate(0.85);
+  }
+  .project-name{
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .project-tag{
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 640px){
+    .projects{ grid-template-columns: repeat(2, 1fr); }
+    .certs{ grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- terminal SSH / contacto ---------- */
+  .term-window{
+    border: 1px solid var(--line-dim);
+    background: var(--term-bg);
+    max-width: 640px;
+  }
+  .term-header{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line-dim);
+  }
+  .term-dot{
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .term-dot.red{ background: #e0605a; }
+  .term-dot.yellow{ background: #e3c23a; }
+  .term-dot.green{ background: var(--term-green); }
+  .term-title{
+    margin-left: 8px;
+    font-size: 0.7rem;
+    color: var(--ink-dim);
+  }
+  .term-body{
+    padding: 20px 18px 22px;
+    font-size: 0.85rem;
+    color: var(--term-green);
+  }
+  .term-line{ margin-bottom: 6px; white-space: pre-wrap; }
+  .term-prompt{ color: var(--line); }
+  .term-out{ color: var(--term-green); }
+  .term-comment{ color: var(--ink-dim); }
+  .term-body a{
+    color: var(--term-green);
+    text-decoration: underline;
+    text-decoration-color: var(--term-green-dim);
+  }
+  .term-body a:hover{ color: #fff; }
+  .cursor{
+    display:inline-block;
+    width: 7px; height: 14px;
+    background: var(--term-green);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s steps(1) infinite;
+  }
+  .term-input{
+    flex: 0 0 auto;
+    width: 1ch;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--term-green);
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    margin: 0 2px;
+    caret-color: var(--term-green);
+  }
+  .term-input:focus + .cursor{
+    opacity: 0;
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation: none; }
+  }
+
+  footer{
+    padding: 40px 0 70px;
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="bus" aria-hidden="true"></div>
+
+  <header>
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div class="kicker">FICHA TÉCNICA · PERFIL PROFESIONAL</div>
+        <div class="boot-line" id="bootline">&gt; iniciando sistema...</div>
+        <h1 class="name" id="heroName">JHON ESPINOZA BRAVO</h1>
+        <div class="title-line" id="heroTitle">Full Stack Developer &amp; DevOps</div>
+        <p class="role" id="heroRole">Egresado de Ingeniería de Sistemas. Desarrolla <strong>plataformas web</strong> y <strong>aplicaciones móviles</strong> de punta a punta: backend, interfaz y despliegue.</p>
+        <div class="hero-actions" id="heroActions">
+          <a class="btn primary" href="#terminales"><span class="bracket">[</span>Contactar<span class="bracket">]</span></a>
+          <a class="btn" href="CV_Jhon_Espinoza_Bravo.pdf" target="_blank" rel="noopener"><span class="bracket">[</span>Descargar CV<span class="bracket">]</span></a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/foto.png" alt="Foto de perfil de Jhon Espinoza Bravo">
+      </div>
+    </div>
+  </header>
+
+  <section id="spec">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">SPEC-01</div>
+    <h2 class="section-title">Perfil del sistema</h2>
+    <p>Egresado de Ingeniería de Sistemas por la <strong>Universidad Nacional José Faustino Sánchez Carrión</strong>, con experiencia desarrollando sistemas empresariales completos para el sector de telecomunicaciones e ISPs.</p>
+    <p>Su especialidad es construir herramientas que resuelven operación real: plataformas web, <strong>apps Android</strong>, infraestructura en <strong>VPS</strong>, integración de <strong>APIs</strong> y automatización de procesos. Le interesa tanto el código como lo que pasa alrededor: la experiencia del usuario final, la seguridad de los datos y la continuidad del servicio.</p>
+  </section>
+
+  <section id="modulos">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">MOD-02</div>
+    <h2 class="section-title">Módulos</h2>
+    <div class="modules">
+      <div class="module">
+        <h3>Web & Frontend</h3>
+        <ul>
+          <li>HTML / CSS</li>
+          <li>JavaScript</li>
+          <li>WordPress</li>
+          <li>Elementor / Landing</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Backend & Datos</h3>
+        <ul>
+          <li>PHP</li>
+          <li>MySQL / MariaDB</li>
+          <li>SQLite</li>
+          <li>REST APIs</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Móvil</h3>
+        <ul>
+          <li>Kotlin</li>
+          <li>Android Studio</li>
+          <li>Firebase / Play Store</li>
+          <li>GPS / Offline</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Infraestructura</h3>
+        <ul>
+          <li>VPS Ubuntu</li>
+          <li>Cloudflare</li>
+          <li>n8n / Chatwoot</li>
+          <li>GPS Tracking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="registro">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">LOG-03</div>
+    <h2 class="section-title">Registro de versiones</h2>
+
+    <div class="log-entry">
+      <div>
+        <div class="log-ver">v4.0</div>
+        <span class="log-date">Feb 2026<br>presente</span>
+      </div>
+      <div>
+        <div class="log-title">Desarrollador Full Stack & DevOps</div>
+        <div class="log-org">Forza Business S.A.C.</div>
+        <p style="margin-top:8px;">Desarrollo de apps y sistemas: DatPon Camp (documentación FTTH en campo), ForzaWork (gestión de tareas técnicas con GPS), módulo de inventario integrado al sistema de gestión del ISP y ForzaGo publicada en Google Play Store. Además: administración de servidores VMware ESXi (creación, configuración y seguridad), gestión de contenido IPTV (películas y canales) y número fijo corporativo con FreePBX (proyecto piloto).</p>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div>
+        <div class="log-ver">v3.0</div>
+        <span class="log-date">Abr 2025<br>Ene 2026</span>
+      </div>
+      <div>
+        <div class="log-title">Practicante de Desarrollo de Software</div>
+        <div class="log-org">Forza Business S.A.C.</div>
+        <p style="margin-top:8px;">Desarrollo de la página web completa de Forzatel, sitios corporativos, base del sistema SaaS de documentación FTTH (DatPon), app de radio con triple API de respaldo y gestión de canales IPTV. Stack completo: backend, bases de datos, testing y despliegue.</p>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div>
+        <div class="log-ver">v2.0</div>
+        <span class="log-date">Dic 2024<br>Mar 2025</span>
+      </div>
+      <div>
+        <div class="log-title">Practicante de Desarrollo Web</div>
+        <div class="log-org">Grupo ConsigueVentas Inversiones E.I.R.L.</div>
+        <p style="margin-top:8px;">Liderazgo y coordinación de un equipo en proyectos de desarrollo web. Sitios corporativos completos con WordPress y Elementor, interfaces responsive a partir de diseños en Figma y mejoras de rendimiento y experiencia de usuario.</p>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div>
+        <div class="log-ver">v1.0</div>
+        <span class="log-date">2025</span>
+      </div>
+      <div>
+        <div class="log-title">Ingeniería de Sistemas — Egresado</div>
+        <div class="log-org">Universidad Nacional José Faustino Sánchez Carrión</div>
+        <p style="margin-top:8px;">Formación base en desarrollo web, bases de datos, ciberseguridad y gestión de proyectos tecnológicos, con enfoque en las necesidades del usuario.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="casos">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">CASE-04</div>
+    <h2 class="section-title">Casos de despliegue</h2>
+    <div class="cases">
+      <div class="case">
+        <h3>ForzaWork — Gestión de técnicos en campo</h3>
+        <p>Plataforma web + app Android para gestión de servicios en campo (FSM): agenda y asignación de tareas, formularios digitales, vales, firma de cliente, módulo de inventario y GPS en tiempo real con alertas. Integrada con APIs externas (mapas, clientes y facturación).</p>
+        <span class="metric">FSM · Web + Android</span>
+      </div>
+      <div class="case">
+        <h3>DatPon — SaaS de documentación FTTH</h3>
+        <p>Sistema multiempresa para ISPs: gestión de puntos, cables y fibra óptica sobre mapa, exportación de planos (KML), OTDR y API para integración con sistemas externos.</p>
+        <span class="metric">SaaS para ISPs</span>
+      </div>
+      <div class="case">
+        <h3>ForzaGo — Streaming en Google Play</h3>
+        <p>App Android de TV en vivo y películas publicada en Play Store: reproducción optimizada, perfiles de usuario y detección automática de conexión a red.</p>
+        <span class="metric">Play Store</span>
+      </div>
+      <div class="case">
+        <h3>Automatización de mensajería — Chatwoot + n8n</h3>
+        <p>Integración de Chatwoot, n8n y WhatsApp Business API conectada al sistema de gestión del ISP para atención al cliente, plantillas de Meta y avisos automáticos.</p>
+        <span class="metric">Flujos automáticos</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">PROY-05</div>
+    <h2 class="section-title">Proyectos</h2>
+    <div class="projects">
+      <a class="project" href="https://forzatel.pe/" target="_blank" rel="noopener">
+        <img src="images/forzatel.png" alt="Forzatel" loading="lazy">
+        <span class="project-name">Forzatel</span>
+        <span class="project-tag">Página web completa · Web</span>
+      </a>
+      <a class="project" href="https://sagitario933.github.io/Espinoza-Tv/" target="_blank" rel="noopener">
+        <img src="images/espinoza-tv.png" alt="Espinoza TV" loading="lazy">
+        <span class="project-name">Espinoza TV</span>
+        <span class="project-tag">TV peruana en vivo · proyecto personal</span>
+      </a>
+      <a class="project" href="https://drive.google.com/file/d/1Pu80cddLgWtHTpBsYiSRlLeM-V10aHfD/view?usp=sharing" target="_blank" rel="noopener">
+        <img src="images/petvet.png" alt="Pet Vet" loading="lazy">
+        <span class="project-name">Pet Vet</span>
+        <span class="project-tag">Web corporativa · WordPress</span>
+      </a>
+      <a class="project" href="https://drive.google.com/file/d/17c_PUGn2fTghuGnOJnfjwRes5R7EqTl2/view?usp=sharing" target="_blank" rel="noopener">
+        <img src="images/alphafit.png" alt="Alphafit" loading="lazy">
+        <span class="project-name">Alphafit</span>
+        <span class="project-tag">Web corporativa · WordPress</span>
+      </a>
+      <a class="project" href="https://drive.google.com/file/d/16TWNpLeGmAPasskfQNXZ2ihzgapaH-BT/view?usp=sharing" target="_blank" rel="noopener">
+        <img src="images/megagym.png" alt="Mega Gym" loading="lazy">
+        <span class="project-name">Mega Gym</span>
+        <span class="project-tag">Web corporativa · WordPress</span>
+      </a>
+      <a class="project" href="https://drive.google.com/file/d/18DdtbpzRHnBUp0qVCBTyUBIb1vTNBnbA/view?usp=sharing" target="_blank" rel="noopener">
+        <img src="images/logistica.png" alt="Logística" loading="lazy">
+        <span class="project-name">Logística</span>
+        <span class="project-tag">Web corporativa · WordPress</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="certificados">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">CRT-06</div>
+    <h2 class="section-title">Certificaciones</h2>
+    <div class="certs">
+      <a href="images/certificados/0.png" target="_blank" rel="noopener"><img src="images/certificados/0.png" alt="Certificado 1" loading="lazy"></a>
+      <a href="images/certificados/1.png" target="_blank" rel="noopener"><img src="images/certificados/1.png" alt="Certificado 2" loading="lazy"></a>
+      <a href="images/certificados/2.png" target="_blank" rel="noopener"><img src="images/certificados/2.png" alt="Certificado 3" loading="lazy"></a>
+      <a href="images/certificados/3.png" target="_blank" rel="noopener"><img src="images/certificados/3.png" alt="Certificado 4" loading="lazy"></a>
+      <a href="images/certificados/4.png" target="_blank" rel="noopener"><img src="images/certificados/4.png" alt="Certificado 5" loading="lazy"></a>
+      <a href="images/certificados/5.png" target="_blank" rel="noopener"><img src="images/certificados/5.png" alt="Certificado 6" loading="lazy"></a>
+      <a href="images/certificados/6.png" target="_blank" rel="noopener"><img src="images/certificados/6.png" alt="Certificado 7" loading="lazy"></a>
+      <a href="images/certificados/7.png" target="_blank" rel="noopener"><img src="images/certificados/7.png" alt="Certificado 8" loading="lazy"></a>
+      <a href="images/certificados/8.png" target="_blank" rel="noopener"><img src="images/certificados/8.png" alt="Certificado 9" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section id="terminales">
+    <div class="node-dot" style="top: 56px;" aria-hidden="true"></div>
+    <div class="sheet-tag">IO-07</div>
+    <h2 class="section-title">Contacto</h2>
+    <div class="term-window">
+      <div class="term-header">
+        <span class="term-dot red"></span>
+        <span class="term-dot yellow"></span>
+        <span class="term-dot green"></span>
+        <span class="term-title">jhon@perfil: ~</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="term-prompt">jhon@perfil</span><span class="term-out">:~$ </span>cat contacto.txt</div>
+        <div class="term-line">whatsapp  <a href="https://wa.me/51951358220" target="_blank" rel="noopener">+51 951 358 220</a></div>
+        <div class="term-line">github    <a href="https://github.com/Sagitario933" target="_blank" rel="noopener">github.com/Sagitario933</a></div>
+        <div class="term-line">linkedin  <a href="https://www.linkedin.com/in/jhon-espinoza-bravo-319931306/" target="_blank" rel="noopener">linkedin.com/in/jhon-espinoza-bravo</a></div>
+        <div class="term-line">ubicacion Huaura, Perú</div>
+        <div class="term-line" style="margin-top:14px; display:flex; align-items:center;"><span class="term-prompt">jhon@perfil</span><span class="term-out">:~$&nbsp;</span><input class="term-input" id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal de contacto"><span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© JHON ESPINOZA BRAVO</span>
+    <span>Huaura, Perú · 2026</span>
+  </footer>
+</div>
+
+<script>
+  // Single orchestrated boot sequence on load — no scattered per-card animations.
+  (function(){
+    var bootEl = document.getElementById('bootline');
+    var badge = '<span class="status-dot"></span>perfil cargado · v2026';
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showBadge(){
+      bootEl.innerHTML = badge;
+      bootEl.classList.add('done');
+    }
+
+    if(reduceMotion){
+      showBadge();
+      return;
+    }
+
+    var lines = ['&gt; iniciando sistema...', '&gt; cargando perfil...', '&gt; listo.'];
+    var i = 0;
+
+    function typeNext(){
+      if(i < lines.length){
+        bootEl.style.opacity = 1;
+        bootEl.innerHTML = lines[i];
+        i++;
+        setTimeout(typeNext, 420);
+      } else {
+        setTimeout(showBadge, 250);
+        document.getElementById('heroName').classList.add('reveal');
+        setTimeout(function(){
+          document.querySelector('.hero-photo').classList.add('reveal');
+        }, 100);
+        setTimeout(function(){
+          document.getElementById('heroTitle').classList.add('reveal');
+        }, 120);
+        setTimeout(function(){
+          document.getElementById('heroRole').classList.add('reveal');
+        }, 240);
+        setTimeout(function(){
+          document.getElementById('heroActions').classList.add('reveal');
+        }, 380);
+        setTimeout(function(){
+          document.getElementById('spec').classList.add('reveal');
+          setTimeout(function(){
+            if(window.startScrollReveal) window.startScrollReveal();
+          }, 300);
+        }, 650);
+      }
+    }
+    typeNext();
+  })();
+
+  (function(){
+    var targets = document.querySelectorAll('#modulos, #registro, #casos, #proyectos, #certificados, #terminales');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(reduceMotion || !('IntersectionObserver' in window)){
+      targets.forEach(function(sec){ sec.classList.add('reveal'); });
+      return;
+    }
+
+    window.startScrollReveal = function(){
+      targets.forEach(function(sec){
+        var items = sec.querySelectorAll('.log-entry, .case, .project, .certs a, .module, .term-window');
+        items.forEach(function(el, idx){
+          el.style.transitionDelay = Math.min(idx * 70, 420) + 'ms';
+        });
+      });
+
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('reveal');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      targets.forEach(function(sec){ observer.observe(sec); });
+    };
+  })();
+
+  (function(){
+    var termInput = document.getElementById('termInput');
+    if(!termInput) return;
+
+    termInput.addEventListener('input', function(){
+      termInput.style.width = Math.max(termInput.value.length, 1) + 'ch';
+    });
+
+    termInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        termInput.value = '';
+        termInput.style.width = '1ch';
+      }
+    });
+
+    var termBody = document.querySelector('.term-body');
+    if(termBody){
+      termBody.addEventListener('click', function(){ termInput.focus(); });
+    }
+  })();
+</script>
+
+</body>
+</html>
